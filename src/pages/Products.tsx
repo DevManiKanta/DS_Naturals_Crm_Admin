@@ -26,7 +26,7 @@
 
 // const defaultForm = {
 //   name: "",
-//   grams: "",
+//   // grams: "",
 //   category: "",
 //   price: "",
 //   discount_amount: "",
@@ -347,13 +347,10 @@
 //       try {
 //         const res = await updateProductApi(editingId, payload, imageFile);
 //         const body = res.data ?? res;
-//         // handle server-level failure payload like {status:false,message:"..."}
 //         if (body && body.status === false) {
 //           const msg = body.message ?? "Update failed";
-//           // map to image field if message references it
 //           if (/image/i.test(String(msg))) setErrors((prev) => ({ ...prev, image: String(msg) }));
 //           toast.error(String(msg));
-//           // rollback
 //           setProducts(prev);
 //           setIsSubmitting(false);
 //           return;
@@ -374,7 +371,6 @@
 //         setProducts(prev); // rollback
 //         const rdata = err?.response?.data;
 //         if (rdata && typeof rdata === "object") {
-//           // server validation map
 //           if (rdata.errors && typeof rdata.errors === "object") {
 //             const mapped: Partial<Record<keyof typeof defaultForm, string>> = {};
 //             Object.keys(rdata.errors).forEach((k) => {
@@ -384,7 +380,6 @@
 //             setErrors((p) => ({ ...p, ...mapped }));
 //             toast.error("Fix validation errors");
 //           } else if (rdata.status === false && rdata.message) {
-//             // server returned {status:false, message:"..."}
 //             const msg = String(rdata.message);
 //             if (/image/i.test(msg)) setErrors((prev) => ({ ...prev, image: msg }));
 //             toast.error(msg);
@@ -410,10 +405,8 @@
 
 //         if (body && body.status === false) {
 //           const msg = body.message ?? "Add failed";
-//           // map to image when indicated
 //           if (/image/i.test(String(msg))) setErrors((prev) => ({ ...prev, image: String(msg) }));
 //           toast.error(String(msg));
-//           // remove temp item
 //           setProducts((cur) => cur.filter((p) => String(p.id) !== String(tempId)));
 //           setIsSubmitting(false);
 //           return;
@@ -422,7 +415,6 @@
 //         const createdRaw = body?.data ?? body?.product ?? body;
 //         const created = normalizeProduct(createdRaw);
 
-//         // replace temp with created (or ensure created is at top)
 //         setProducts((cur) => {
 //           const withoutTemp = cur.filter((p) => String(p.id) !== String(tempId));
 //           return [created, ...withoutTemp];
@@ -433,7 +425,6 @@
 //         resetForm();
 //       } catch (err: any) {
 //         console.error("handleSubmit (create) error:", err, err?.response?.data);
-//         // remove temp
 //         setProducts((cur) => cur.filter((p) => String(p.id) !== String(tempId)));
 //         const rdata = err?.response?.data;
 //         if (rdata && typeof rdata === "object") {
@@ -478,7 +469,6 @@
 //       const res = await deleteProductApi(confirmDeleteId);
 //       const body = res.data ?? res;
 //       if (body && body.status === false) {
-//         // server returned explicit failure
 //         toast.error(body.message ?? "Delete failed");
 //         setProducts(prev);
 //       } else {
@@ -489,7 +479,6 @@
 //       console.error("Delete error:", err, err?.response?.data);
 //       const message = err?.response?.data?.message ?? err?.message ?? "Failed to delete product";
 //       toast.error(message);
-//       // rollback
 //       setProducts(prev);
 //     } finally {
 //       setIsDeleting(false);
@@ -523,8 +512,9 @@
 //   return (
 //     <>
 //       <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
-//       <div className="max-w-6xl mx-auto">
-//         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+//       {/* full width container */}
+//       <div className="w-full px-4 md:px-6 lg:px-8">
+//         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 w-full">
 //           <div>
 //             <h1 className="text-2xl sm:text-3xl font-bold">Products</h1>
 //           </div>
@@ -539,98 +529,125 @@
 //           </div>
 //         </div>
 
-//         <Card className="overflow-x-auto shadow-sm ">
-//           <table className="min-w-full divide-y divide-slate-200">
-//             <thead className="bg-slate-50">
-//               <tr>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">S.no</th>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">Image</th>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">Name</th>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">Category (id)</th>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">Grams</th>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">Price</th>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">Discount</th>
-//                 <th className="px-4 py-2 text-left text-sm font-medium">Stock</th>
-//                 <th className="px-4 py-2 text-right text-sm font-medium">Actions</th>
-//               </tr>
-//             </thead>
-
-//             <tbody className="bg-white divide-y divide-slate-100">
-//               {isLoading ? (
+//         <Card className="shadow-sm w-full">
+//           {/* responsive wrapper */}
+//           <div className="w-full overflow-x-auto">
+//             <table className="w-full min-w-[700px] md:min-w-full divide-y divide-slate-200">
+//               <thead className="bg-slate-50">
 //                 <tr>
-//                   <td colSpan={9} className="p-6 text-center">
-//                     <div className="flex flex-col items-center gap-2">
-//                       <div className="h-9 w-9 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-//                       <div className="text-sm text-slate-600">Loading products…</div>
-//                     </div>
-//                   </td>
+//                   <th className="px-4 py-3 text-left text-sm font-medium w-12">S.no</th>
+//                   <th className="px-4 py-3 text-left text-sm font-medium w-20">Image</th>
+//                   <th className="px-4 py-3 text-left text-sm font-medium">Name</th>
+//                   <th className="px-4 py-3 text-left text-sm font-medium hidden sm:table-cell">Category (id)</th>
+//                   <th className="px-4 py-3 text-left text-sm font-medium hidden md:table-cell">Grams</th>
+//                   <th className="px-4 py-3 text-left text-sm font-medium">Price</th>
+//                   <th className="px-4 py-3 text-left text-sm font-medium hidden lg:table-cell">Discount</th>
+//                   <th className="px-4 py-3 text-left text-sm font-medium hidden lg:table-cell">Stock</th>
+//                   <th className="px-4 py-3 text-right text-sm font-medium w-36">Actions</th>
 //                 </tr>
-//               ) : products.length === 0 ? (
-//                 <tr>
-//                   <td colSpan={9} className="p-6 text-center text-slate-500">
-//                     No products found.
-//                   </td>
-//                 </tr>
-//               ) : (
-//                 products.map((p, i) => (
-//                   <tr key={String(p.id)}>
-//                     <td className="px-4 py-3 text-sm">{i + 1}</td>
-//                     <td className="px-4 py-3">
-//                       <img
-//   src={resolveImage(p)}
-//   alt={p.name ?? "product"}
-//   className="w-14 h-14 object-cover rounded-full"
-//   onError={(e) => {
-//     (e.currentTarget as HTMLImageElement).onerror = null;
-//     (e.currentTarget as HTMLImageElement).src = IMAGES.DummyImage;
-//   }}
-// />
+//               </thead>
 
-//                     </td>
-
-//                     <td className="px-4 py-3">
-//                       <div className="text-sm font-medium">{p.name}</div>
-//                       <div className="text-xs text-slate-400">{p.slug ?? ""}</div>
-//                     </td>
-
-//                     <td className="px-4 py-3 text-sm text-slate-600">
-//                       {p.category && typeof p.category === "object"
-//                         ? `${(p.category as any).name ?? "-"} (${(p.category as any).id ?? "-"})`
-//                         : `${p.category ?? "-"}`}
-//                     </td>
-
-//                     <td className="px-4 py-3 text-sm">{p.grams ?? "-"}</td>
-
-//                     <td className="px-4 py-3 text-sm">₹ {p.price}</td>
-
-//                     <td className="px-4 py-3 text-sm">
-//                       <div>{p.discount_price ? `₹ ${p.discount_price}` : "-"}</div>
-//                       {p.discount_amount && <div className="text-xs text-slate-400">Saved {p.discount_amount}</div>}
-//                     </td>
-
-//                     <td className="px-4 py-3 text-sm">{p.stock ?? "-"}</td>
-
-//                     <td className="px-4 py-3 text-sm text-right">
-//                       <div className="flex items-center justify-end gap-2">
-//                         {/* <Button variant="outline" className="px-2 py-1 text-xs" onClick={() => openView(p)}>
-//                           <Eye className="w-4 h-4 mr-1" /> View
-//                         </Button> */}
-//                         <Button variant="ghost" className="p-2" onClick={() => openEditDrawer(p)}>
-//                           <Edit3 className="w-4 h-4" />
-//                         </Button>
-//                         <Button variant="destructive" className="p-2" onClick={() => askDelete(p.id)}>
-//                           <Trash2 className="w-4 h-4" />
-//                         </Button>
+//               <tbody className="bg-white divide-y divide-slate-100">
+//                 {isLoading ? (
+//                   <tr>
+//                     <td colSpan={9} className="p-6 text-center">
+//                       <div className="flex flex-col items-center gap-2">
+//                         <div className="h-9 w-9 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+//                         <div className="text-sm text-slate-600">Loading products…</div>
 //                       </div>
 //                     </td>
 //                   </tr>
-//                 ))
-//               )}
-//             </tbody>
-//           </table>
-//         </Card>
+//                 ) : products.length === 0 ? (
+//                   <tr>
+//                     <td colSpan={9} className="p-6 text-center text-slate-500">
+//                       No products found.
+//                     </td>
+//                   </tr>
+//                 ) : (
+//                   products.map((p, i) => (
+//                     <tr key={String(p.id)}>
+//                       <td className="px-4 py-3 text-sm align-middle">{i + 1}</td>
 
-//         {/* Pagination removed as requested */}
+//                       <td className="px-4 py-3 align-middle">
+//                         <div className="w-12 h-12 rounded-full overflow-hidden bg-white border">
+//                           <img
+//                             src={resolveImage(p)}
+//                             alt={p.name ?? "product"}
+//                             className="object-cover w-full h-full"
+//                             onError={(e) => {
+//                               (e.currentTarget as HTMLImageElement).onerror = null;
+//                               (e.currentTarget as HTMLImageElement).src = IMAGES.DummyImage;
+//                             }}
+//                           />
+//                         </div>
+//                       </td>
+
+//                       <td className="px-4 py-3 align-middle">
+//                         <div className="text-sm font-medium truncate max-w-[220px] sm:max-w-none">{p.name}</div>
+//                         <div className="text-xs text-slate-400 mt-1">{p.slug ?? ""}</div>
+//                       </td>
+
+//                       <td className="px-4 py-3 text-sm text-slate-600 align-middle hidden sm:table-cell">
+//                         {p.category && typeof p.category === "object"
+//                           ? `${(p.category as any).name ?? "-"} (${(p.category as any).id ?? "-"})`
+//                           : `${p.category ?? "-"}`}
+//                       </td>
+
+//                       <td className="px-4 py-3 text-sm align-middle hidden md:table-cell">{p.grams ?? "-"}</td>
+
+//                       <td className="px-4 py-3 text-sm align-middle">₹ {p.price}</td>
+
+//                       <td className="px-4 py-3 text-sm align-middle hidden lg:table-cell">
+//                         <div>{p.discount_price ? `₹ ${p.discount_price}` : "-"}</div>
+//                         {p.discount_amount && <div className="text-xs text-slate-400">Saved {p.discount_amount}</div>}
+//                       </td>
+
+//                       <td className="px-4 py-3 text-sm align-middle hidden lg:table-cell">{p.stock ?? "-"}</td>
+
+//                       <td className="px-4 py-3 text-sm text-right align-middle">
+//                         <div className="flex items-center justify-end gap-2">
+//                           <button
+//                             onClick={() => openEditDrawer(p)}
+//                             title="Edit"
+//                             className="inline-flex items-center justify-center p-2 rounded border hover:bg-slate-50"
+//                             aria-label={`Edit ${p.name}`}
+//                           >
+//                             <Edit3 className="w-4 h-4" />
+//                           </button>
+
+//                           <button
+//                             onClick={() => askDelete(p.id)}
+//                             title="Delete"
+//                             className="inline-flex items-center justify-center p-2 rounded border hover:bg-slate-50"
+//                             aria-label={`Delete ${p.name}`}
+//                           >
+//                             <Trash2 className="w-4 h-4" />
+//                           </button>
+
+//                           {/* optionally view on very small screens */}
+//                           <button
+//                             onClick={() => openView(p)}
+//                             title="View"
+//                             className="inline-flex items-center justify-center p-2 rounded border hover:bg-slate-50 md:hidden"
+//                             aria-label={`View ${p.name}`}
+//                           >
+//                             <Eye className="w-4 h-4" />
+//                           </button>
+//                         </div>
+//                       </td>
+//                     </tr>
+//                   ))
+//                 )}
+//               </tbody>
+//             </table>
+//           </div>
+
+//           {/* footer: summary */}
+//           <div className="px-4 py-3 border-t flex items-center justify-between">
+//             <div className="text-sm text-slate-600">Showing {products.length} products</div>
+//             <div className="text-sm text-slate-800 font-medium">Total products: {products.length}</div>
+//           </div>
+//         </Card>
 
 //         {/* ----------- Add / Edit Drawer ----------- */}
 //         {isDrawerOpen && (
@@ -838,7 +855,6 @@
 //   );
 // }
 
-
 import React, { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -851,7 +867,7 @@ type Product = {
   id: string | number;
   name: string;
   price: string;
-  grams?: string;
+  // grams removed
   discount_amount?: string;
   discount_price?: string;
   image?: string;
@@ -866,7 +882,7 @@ type CategoryItem = { id: string; name: string };
 
 const defaultForm = {
   name: "",
-  grams: "",
+  // grams removed
   category: "",
   price: "",
   discount_amount: "",
@@ -892,6 +908,8 @@ export default function Products(): JSX.Element {
   // form
   const [form, setForm] = useState({ ...defaultForm });
   const [imageFile, setImageFile] = useState<File | null>(null);
+
+  // We keep errors to show backend validation messages only
   const [errors, setErrors] = useState<Partial<Record<keyof typeof defaultForm, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -917,12 +935,7 @@ export default function Products(): JSX.Element {
       return str ? str : IMAGES.DummyImage;
     }
     const raw =
-      (p as any).image_url ??
-      (p as any).image ??
-      (p as any).imageUrl ??
-      (p as any).photo ??
-      (p as any).thumbnail ??
-      "";
+      (p as any).image_url ?? (p as any).image ?? (p as any).imageUrl ?? (p as any).photo ?? (p as any).thumbnail ?? "";
     const str = String(raw ?? "").trim();
     if (!str) return IMAGES.DummyImage;
     if (/^https?:\/\//i.test(str)) return str;
@@ -947,16 +960,14 @@ export default function Products(): JSX.Element {
         ? { id: catRaw.id ?? catRaw._id ?? catRaw.category_id, name: catRaw.name ?? catRaw.title ?? "" }
         : catRaw ?? null;
 
-    const imageVal =
-      raw.image ?? raw.image_url ?? raw.imageUrl ?? raw.photo ?? raw.thumbnail ?? undefined;
-
+    const imageVal = raw.image ?? raw.image_url ?? raw.imageUrl ?? raw.photo ?? raw.thumbnail ?? undefined;
     const image_url_val = raw.image_url ?? raw.imageUrl ?? raw.image ?? undefined;
 
     return {
       id,
       name: String(raw.name ?? raw.title ?? "Untitled"),
       price: String(raw.price ?? raw.amount ?? raw.cost ?? "0"),
-      grams: raw.grams ?? raw.gram ?? raw.weight ?? "",
+      // grams intentionally left out
       discount_amount: safeTrim(raw.discount_amount ?? raw.discountAmount) ?? "",
       discount_price: safeTrim(raw.discount_price ?? raw.discountPrice) ?? "",
       image: imageVal,
@@ -1034,7 +1045,7 @@ export default function Products(): JSX.Element {
     if (payload.price !== undefined) fd.append("price", String(payload.price));
     if (payload.discount_price !== undefined) fd.append("discount_price", String(payload.discount_price));
     if (payload.discount_amount !== undefined) fd.append("discount_amount", String(payload.discount_amount));
-    if (payload.grams !== undefined) fd.append("grams", String(payload.grams));
+    // grams removed
     if (payload.category !== undefined && payload.category !== null) fd.append("category", String(payload.category));
     if (file) fd.append("image", file);
     const res = await api.post(`${basePath}/add`, fd, { headers: { "Content-Type": "multipart/form-data" } });
@@ -1047,7 +1058,7 @@ export default function Products(): JSX.Element {
     if (payload.price !== undefined) fd.append("price", String(payload.price));
     if (payload.discount_price !== undefined) fd.append("discount_price", String(payload.discount_price));
     if (payload.discount_amount !== undefined) fd.append("discount_amount", String(payload.discount_amount));
-    if (payload.grams !== undefined) fd.append("grams", String(payload.grams));
+    // grams removed
     if (payload.category !== undefined && payload.category !== null) fd.append("category", String(payload.category));
     if (file) fd.append("image", file);
     const res = await api.post(`${basePath}/update/${id}`, fd, { headers: { "Content-Type": "multipart/form-data" } });
@@ -1082,7 +1093,7 @@ export default function Products(): JSX.Element {
     setEditingId(p.id);
     setForm({
       name: safeTrim(p.name) ?? String(p.name ?? ""),
-      grams: safeTrim(p.grams) ?? String(p.grams ?? ""),
+      // grams removed
       category:
         p.category && typeof p.category === "object"
           ? String((p.category as any).id ?? (p.category as any).name ?? "")
@@ -1111,14 +1122,8 @@ export default function Products(): JSX.Element {
     setEditingId(null);
   };
 
-  const validateForm = () => {
-    const e: Partial<Record<keyof typeof defaultForm, string>> = {};
-    if (!String(form.name ?? "").trim()) e.name = "Name is required";
-    if (!String(form.price ?? "").trim()) e.price = "Price is required";
-    if (!String(form.category ?? "").trim()) e.category = "Category is required";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
+  // client-side validation removed — we only show backend errors
+  // const validateForm = () => { ... } removed
 
   const handleImageChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
     const file = ev.target.files?.[0] ?? null;
@@ -1138,27 +1143,15 @@ export default function Products(): JSX.Element {
   // ---------- submit (create/update) with optimistic UI ----------
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    // clear image error at start
-    setErrors((prev) => ({ ...prev, image: undefined }));
+    // Clear any previous server errors
+    setErrors({});
 
-    if (!validateForm()) {
-      toast.error("Please fix the highlighted fields");
-      return;
-    }
-
-    // Client-side pre-check: when creating, ensure an image was provided (either a file or an existing data-url)
-    const hasImageOnClient = !!(imageFile || (form.image && String(form.image).trim()));
-    if (!isEditMode && !hasImageOnClient) {
-      setErrors((prev) => ({ ...prev, image: "Image is required" }));
-      toast.error("Image is required");
-      return;
-    }
-
+    // No client-side validation: send data and let backend validate
     const nameTrimmed = safeTrim(form.name) ?? "";
     const priceTrimmed = safeTrim(form.price) ?? "";
     const discount_price_trimmed = safeTrim(form.discount_price);
     const discount_amount_trimmed = safeTrim(form.discount_amount);
-    const grams_trimmed = safeTrim(form.grams);
+    // grams removed
 
     let categoryToSend: string | number | undefined = undefined;
     if (form.category !== "" && form.category != null) {
@@ -1172,12 +1165,11 @@ export default function Products(): JSX.Element {
       price: priceTrimmed,
       discount_price: discount_price_trimmed,
       discount_amount: discount_amount_trimmed,
-      grams: grams_trimmed,
+      // grams removed
       category: categoryToSend as any,
     };
 
     setIsSubmitting(true);
-    setErrors({});
 
     if (isEditMode && editingId != null) {
       const prev = products;
@@ -1379,7 +1371,7 @@ export default function Products(): JSX.Element {
                   <th className="px-4 py-3 text-left text-sm font-medium w-20">Image</th>
                   <th className="px-4 py-3 text-left text-sm font-medium">Name</th>
                   <th className="px-4 py-3 text-left text-sm font-medium hidden sm:table-cell">Category (id)</th>
-                  <th className="px-4 py-3 text-left text-sm font-medium hidden md:table-cell">Grams</th>
+                  {/* grams column removed */}
                   <th className="px-4 py-3 text-left text-sm font-medium">Price</th>
                   <th className="px-4 py-3 text-left text-sm font-medium hidden lg:table-cell">Discount</th>
                   <th className="px-4 py-3 text-left text-sm font-medium hidden lg:table-cell">Stock</th>
@@ -1390,7 +1382,7 @@ export default function Products(): JSX.Element {
               <tbody className="bg-white divide-y divide-slate-100">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={9} className="p-6 text-center">
+                    <td colSpan={8} className="p-6 text-center">
                       <div className="flex flex-col items-center gap-2">
                         <div className="h-9 w-9 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
                         <div className="text-sm text-slate-600">Loading products…</div>
@@ -1399,7 +1391,7 @@ export default function Products(): JSX.Element {
                   </tr>
                 ) : products.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="p-6 text-center text-slate-500">
+                    <td colSpan={8} className="p-6 text-center text-slate-500">
                       No products found.
                     </td>
                   </tr>
@@ -1433,7 +1425,7 @@ export default function Products(): JSX.Element {
                           : `${p.category ?? "-"}`}
                       </td>
 
-                      <td className="px-4 py-3 text-sm align-middle hidden md:table-cell">{p.grams ?? "-"}</td>
+                      {/* grams cell removed */}
 
                       <td className="px-4 py-3 text-sm align-middle">₹ {p.price}</td>
 
@@ -1532,7 +1524,7 @@ export default function Products(): JSX.Element {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium mb-1">
-                      Product Name <span className="text-red-500">*</span>
+                      Product Name
                     </label>
                     <input
                       ref={firstInputRef}
@@ -1546,7 +1538,7 @@ export default function Products(): JSX.Element {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium mb-1">Price <span className="text-red-500">*</span></label>
+                      <label className="block text-sm font-medium mb-1">Price</label>
                       <input
                         value={form.price}
                         onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
@@ -1557,7 +1549,7 @@ export default function Products(): JSX.Element {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium mb-1">Category <span className="text-red-500">*</span></label>
+                      <label className="block text-sm font-medium mb-1">Category</label>
                       <select
                         value={form.category}
                         onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
@@ -1576,13 +1568,13 @@ export default function Products(): JSX.Element {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-sm font-medium mb-1">Grams</label>
-                      <input value={form.grams} onChange={(e) => setForm((f) => ({ ...f, grams: e.target.value }))} className="block w-full border rounded-md p-2" placeholder="750" />
+                      <label className="block text-sm font-medium mb-1">Discount Price</label>
+                      <input value={form.discount_price} onChange={(e) => setForm((f) => ({ ...f, discount_price: e.target.value }))} className="block w-full border rounded-md p-2" placeholder="800.00" />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium mb-1">Discount Price</label>
-                      <input value={form.discount_price} onChange={(e) => setForm((f) => ({ ...f, discount_price: e.target.value }))} className="block w-full border rounded-md p-2" placeholder="800.00" />
+                      <label className="block text-sm font-medium mb-1">Discount Amount</label>
+                      <input value={form.discount_amount} onChange={(e) => setForm((f) => ({ ...f, discount_amount: e.target.value }))} className="block w-full border rounded-md p-2" placeholder="e.g. 200" />
                     </div>
                   </div>
 
@@ -1646,10 +1638,7 @@ export default function Products(): JSX.Element {
                     <div className="mt-1 rounded-md border p-2 bg-gray-50">{selectedProduct.discount_price ?? "-"}</div>
                   </div>
 
-                  <div>
-                    <div className="text-sm font-medium text-slate-500">Grams</div>
-                    <div className="mt-1 rounded-md border p-2 bg-gray-50">{selectedProduct.grams ?? "-"}</div>
-                  </div>
+                  {/* grams removed from view */}
 
                   <div>
                     <div className="text-sm font-medium text-slate-500">Category</div>
@@ -1694,7 +1683,6 @@ export default function Products(): JSX.Element {
     </>
   );
 }
-
 
 
 

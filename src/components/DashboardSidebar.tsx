@@ -77,8 +77,7 @@ export const DashboardSidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggle
       <div className="h-16 flex items-center justify-between px-4 border-b border-green-300 flex-shrink-0">
         {!isCollapsed && (
           <div className="flex flex-col gap-1">
-            <h1 className="text-md font-semibold text-green-900 leading-none">9NUTZ</h1>
-            <p className="text-xs text-green-800">A Healthy Alternative</p>
+            <h1 className="text-lg font-bold text-green-900 leading-none">Confidays</h1>
           </div>
         )}
 
