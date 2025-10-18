@@ -1370,7 +1370,7 @@ export default function Products(): JSX.Element {
                   <th className="px-4 py-3 text-left text-sm font-medium w-12">S.no</th>
                   <th className="px-4 py-3 text-left text-sm font-medium w-20">Image</th>
                   <th className="px-4 py-3 text-left text-sm font-medium">Name</th>
-                  <th className="px-4 py-3 text-left text-sm font-medium hidden sm:table-cell">Category (id)</th>
+                  {/* <th className="px-4 py-3 text-left text-sm font-medium hidden sm:table-cell">Category (id)</th> */}
                   {/* grams column removed */}
                   <th className="px-4 py-3 text-left text-sm font-medium">Price</th>
                   <th className="px-4 py-3 text-left text-sm font-medium hidden lg:table-cell">Discount</th>
@@ -1419,11 +1419,11 @@ export default function Products(): JSX.Element {
                         <div className="text-xs text-slate-400 mt-1">{p.slug ?? ""}</div>
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-slate-600 align-middle hidden sm:table-cell">
+                      {/* <td className="px-4 py-3 text-sm text-slate-600 align-middle hidden sm:table-cell">
                         {p.category && typeof p.category === "object"
                           ? `${(p.category as any).name ?? "-"} (${(p.category as any).id ?? "-"})`
                           : `${p.category ?? "-"}`}
-                      </td>
+                      </td> */}
 
                       {/* grams cell removed */}
 
@@ -1501,7 +1501,7 @@ export default function Products(): JSX.Element {
               <div className="flex items-start justify-between p-6 border-b">
                 <div>
                   <h3 className="text-xl font-semibold">{isEditMode ? "Edit Product" : "Add Product"}</h3>
-                  <p className="text-sm text-slate-500">{isEditMode ? "Update product details" : "Fill in product details"}</p>
+                  {/* <p className="text-sm text-slate-500">{isEditMode ? "Update product details" : "Fill in product details"}</p> */}
                 </div>
 
                 <button
@@ -1558,7 +1558,7 @@ export default function Products(): JSX.Element {
                         <option value="">-- Select category (id) --</option>
                         {categories.map((c) => (
                           <option key={c.id} value={c.id}>
-                            {c.name} ({c.id})
+                            {c.name}
                           </option>
                         ))}
                       </select>

@@ -1645,8 +1645,8 @@ export default function POS(): JSX.Element {
                 <th className="px-4 py-3 w-12">S.no</th>
                 <th className="px-4 py-3 w-20">Image</th>
                 <th className="px-4 py-3">Name</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Grams</th>
+                {/* <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Grams</th> */}
                 <th className="px-4 py-3">Price</th>
                 <th className="px-4 py-3">Stock</th>
                 <th className="px-4 py-3 text-right">Actions</th>
@@ -1687,7 +1687,7 @@ export default function POS(): JSX.Element {
                           <div className="font-medium text-slate-800">{p.name}</div>
                           <div className="text-sm text-slate-500 mt-1">{p.sku ?? p.unit}</div>
                         </td>
-                        <td className="px-4 py-4 align-top text-sm text-slate-600">{p.category ?? "-"}</td>
+                        {/* <td className="px-4 py-4 align-top text-sm text-slate-600">{p.category ?? "-"}</td> */}
                         <td className="px-4 py-4 align-top text-sm text-slate-600">{p.unit ?? "-"}</td>
                         <td className="px-4 py-4 align-top text-sm font-semibold">₹ {Number(p.price || 0).toFixed(2)}</td>
                         <td className="px-4 py-4 align-top text-sm text-slate-700">{p.stock ?? "-"}</td>

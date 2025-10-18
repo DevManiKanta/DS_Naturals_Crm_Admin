@@ -341,30 +341,8 @@
 //           <h1 className="text-2xl font-semibold text-slate-800">Categories</h1>
 //         </div>
 
-//         {/* center: search - centered */}
-//         {/* <div className="col-span-1 flex justify-center">
-//           <div className="flex items-center gap-2">
-//             <div className="relative">
-//               <input
-//                 type="search"
-//                 value={query}
-//                 onChange={(e) => setQuery(e.target.value)}
-//                 placeholder="Search categories..."
-//                 className="pl-9 pr-3 py-2 rounded border w-80"
-//                 onKeyDown={(e) => {
-//                   if (e.key === "Enter") {
-//                     e.preventDefault();
-//                     void doSearch();
-//                   }
-//                 }}
-//               />
-//               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-//             </div>
-//             <button onClick={() => void doSearch()} className="px-3 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
-//               Search
-//             </button>
-//           </div>
-//         </div> */}
+//         {/* center: search - centered (commented out) */}
+//         <div className="col-span-1" />
 
 //         {/* right: actions */}
 //         <div className="col-span-1 flex justify-end items-center gap-3">
@@ -377,10 +355,11 @@
 //       {/* Grid */}
 //       <div className="mb-6">
 //         {loading ? (
-//           <div className="flex flex-wrap gap-6">
-//             {[1, 2, 3, 4, 5].map((n) => (
-//               <div key={n} className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5 animate-pulse">
-//                 <div className="w-full h-40 rounded-full bg-slate-200 mb-3" />
+//           // Loading skeleton uses the same responsive grid so placeholders match final layout
+//           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+//             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+//               <div key={n} className="flex flex-col items-center text-center animate-pulse">
+//                 <div className="w-36 sm:w-40 md:w-44 lg:w-44 xl:w-48 h-36 sm:h-40 md:h-44 lg:h-44 xl:h-48 rounded-full bg-slate-200 mb-3" />
 //                 <div className="h-4 w-3/4 bg-slate-200 rounded mb-2" />
 //                 <div className="h-3 w-1/3 bg-slate-200 rounded" />
 //               </div>
@@ -390,10 +369,19 @@
 //           <div className="text-sm text-slate-500">No categories yet.</div>
 //         ) : (
 //           <>
-//             <div className="flex flex-wrap gap-8">
+//             {/* Responsive grid:
+//                 - 1 col on xs
+//                 - 2 cols on sm
+//                 - 3 cols on md
+//                 - 5 cols on lg and above (so laptops and larger show 5 items per row)
+//              */}
+//             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-start">
 //               {categories.map((c) => (
-//                 <div key={String(c.id)} className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5 flex flex-col items-center text-center">
-//                   <div className="w-36 h-36 rounded-full overflow-hidden bg-white shadow-md flex items-center justify-center" style={{ boxShadow: "0 6px 18px rgba(0,0,0,0.08)" }}>
+//                 <div key={String(c.id)} className="flex flex-col items-center text-center">
+//                   <div
+//                     className="w-36 sm:w-40 md:w-44 lg:w-44 xl:w-48 h-36 sm:h-40 md:h-44 lg:h-44 xl:h-48 rounded-full overflow-hidden bg-white shadow-md flex items-center justify-center"
+//                     style={{ boxShadow: "0 6px 18px rgba(0,0,0,0.08)" }}
+//                   >
 //                     {c.image_url ? (
 //                       <img
 //                         src={c.image_url}
@@ -440,28 +428,6 @@
 //               <div className="text-sm text-slate-600">
 //                 Showing page {page} of {totalPages} • {totalItems} items
 //               </div>
-
-//               {/* <div className="flex items-center gap-2">
-//                 <button onClick={() => void goToPage(1)} disabled={page === 1} className="px-2 py-1 border rounded disabled:opacity-50">
-//                   First
-//                 </button>
-//                 <button onClick={() => void goToPage(page - 1)} disabled={page === 1} className="px-2 py-1 border rounded disabled:opacity-50">
-//                   Prev
-//                 </button>
-
-//                 {renderPageNumbers().map((p) => (
-//                   <button key={p} onClick={() => void goToPage(p)} className={`px-3 py-1 border rounded ${p === page ? "bg-indigo-600 text-white" : ""}`}>
-//                     {p}
-//                   </button>
-//                 ))}
-
-//                 <button onClick={() => void goToPage(page + 1)} disabled={page === totalPages} className="px-2 py-1 border rounded disabled:opacity-50">
-//                   Next
-//                 </button>
-//                 <button onClick={() => void goToPage(totalPages)} disabled={page === totalPages} className="px-2 py-1 border rounded disabled:opacity-50">
-//                   Last
-//                 </button>
-//               </div> */}
 //             </div>
 //           </>
 //         )}
@@ -520,6 +486,8 @@
 //     </div>
 //   );
 // }
+
+
 import React, { useEffect, useRef, useState } from "react";
 import { Plus, X, Edit2, Trash2, Search as SearchIcon } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
@@ -855,103 +823,194 @@ export default function CategoriesShowcase(): JSX.Element {
     <div className="p-6">
       <Toaster position="top-right" />
 
-      {/* header: three columns layout so search sits centered */}
+      {/* header */}
       <div className="grid grid-cols-3 items-center gap-4 mb-6">
-        {/* left: title */}
-        <div className="col-span-1">
+        <div>
           <h1 className="text-2xl font-semibold text-slate-800">Categories</h1>
         </div>
 
-        {/* center: search - centered (commented out) */}
-        <div className="col-span-1" />
+        {/* center - search input (kept minimal; original was commented) */}
+        {/* <div className="flex justify-center">
+          <div className="relative w-full max-w-md">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search categories..."
+              className="pl-9 pr-3 py-2 rounded border w-full"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  void doSearch();
+                }
+              }}
+            />
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          </div>
+        </div> */}
 
-        {/* right: actions */}
-        <div className="col-span-1 flex justify-end items-center gap-3">
-          <button onClick={openCreate} className="bg-chart-primary hover:bg-chart-primary/90 flex items-center py-2 px-4 rounded-md shadow-sm" title="Add Category">
-            Add Category
+        <div className="flex justify-end items-center gap-3">
+          <button onClick={openCreate} className="bg-chart-primary hover:bg-chart-primary/90 flex items-center py-2 px-4 rounded-md shadow-sm">
+            <Plus className="w-4 h-4 mr-2" /> Add Category
           </button>
         </div>
       </div>
 
-      {/* Grid */}
+      {/* Table */}
       <div className="mb-6">
-        {loading ? (
-          // Loading skeleton uses the same responsive grid so placeholders match final layout
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-              <div key={n} className="flex flex-col items-center text-center animate-pulse">
-                <div className="w-36 sm:w-40 md:w-44 lg:w-44 xl:w-48 h-36 sm:h-40 md:h-44 lg:h-44 xl:h-48 rounded-full bg-slate-200 mb-3" />
-                <div className="h-4 w-3/4 bg-slate-200 rounded mb-2" />
-                <div className="h-3 w-1/3 bg-slate-200 rounded" />
-              </div>
-            ))}
+        <div className="overflow-x-auto bg-white rounded border">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-slate-50">
+              <tr>
+                <th className="px-4 py-3 text-left text-sm font-medium w-12">S.no</th>
+                <th className="px-4 py-3 text-left text-sm font-medium w-20">Image</th>
+                {/* <th className="px-4 py-3 text-left text-sm font-medium">Category</th> */}
+                <th className="px-4 py-3 text-left text-sm font-medium hidden md:table-cell">Products</th>
+                <th className="px-4 py-3 text-left text-sm font-medium hidden lg:table-cell">Created</th>
+                <th className="px-4 py-3 text-right text-sm font-medium w-36">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody className="bg-white divide-y divide-slate-100">
+              {loading ? (
+                // loading skeleton rows
+                Array.from({ length: Math.min(6, perPage) }).map((_, i) => (
+                  <tr key={`skeleton-${i}`}>
+                    <td className="px-4 py-4">
+                      <div className="h-4 w-4 bg-slate-200 rounded animate-pulse" />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="h-10 w-10 bg-slate-200 rounded-full animate-pulse" />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="h-4 w-40 bg-slate-200 rounded animate-pulse" />
+                    </td>
+                    <td className="px-4 py-4 hidden md:table-cell">
+                      <div className="h-4 w-20 bg-slate-200 rounded animate-pulse" />
+                    </td>
+                    <td className="px-4 py-4 hidden lg:table-cell">
+                      <div className="h-4 w-28 bg-slate-200 rounded animate-pulse" />
+                    </td>
+                    <td className="px-4 py-4 text-right">
+                      <div className="h-8 w-24 bg-slate-200 rounded animate-pulse inline-block" />
+                    </td>
+                  </tr>
+                ))
+              ) : categories.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="p-6 text-center text-slate-500">
+                    No categories yet.
+                  </td>
+                </tr>
+              ) : (
+                categories.map((c, idx) => (
+                  <tr key={String(c.id)}>
+                    <td className="px-4 py-3 text-sm align-middle">{(page - 1) * perPage + idx + 1}</td>
+
+                    <td className="px-4 py-3 align-middle">
+                      <div className="w-10 h-10 rounded-full overflow-hidden bg-white border">
+                        <img
+                          src={c.image_url ?? SAMPLE_IMG}
+                          alt={c.category}
+                          className="object-cover w-full h-full"
+                          onError={(e) => {
+                            const img = e.currentTarget as HTMLImageElement;
+                            if (img.dataset.fallback) return;
+                            img.dataset.fallback = "true";
+                            img.src = unsplashForCategory(c.category, "600x400");
+                          }}
+                        />
+                      </div>
+                    </td>
+
+                    <td className="px-4 py-3 align-middle">
+                      <div className="text-sm font-medium">{c.category}</div>
+                      <div className="text-xs text-slate-400 mt-1">{/* slug or extra info could go here */}</div>
+                    </td>
+                    {/* <td className="px-4 py-3 text-sm text-slate-600 align-middle hidden md:table-cell">
+                      {c.productCount ?? 0}
+                    </td> */}
+                    <td className="px-4 py-3 text-sm text-slate-600 align-middle hidden lg:table-cell">
+                      {c.createdAt ? prettyDate(c.createdAt) : "-"}
+                    </td>
+
+                    <td className="px-4 py-3 text-sm text-right align-middle">
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          onClick={() => openEdit(c)}
+                          title="Edit"
+                          className="inline-flex items-center justify-center p-2 rounded border hover:bg-slate-50"
+                          aria-label={`Edit ${c.category}`}
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
+
+                        <button
+                          onClick={() => handleDelete(c.id)}
+                          title="Delete"
+                          className="inline-flex items-center justify-center p-2 rounded border hover:bg-slate-50"
+                          aria-label={`Delete ${c.category}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Pagination summary and controls */}
+        <div className="mt-4 flex items-center justify-between">
+          <div className="text-sm text-slate-600">
+            Showing page {page} of {totalPages} • {totalItems} items
           </div>
-        ) : categories.length === 0 ? (
-          <div className="text-sm text-slate-500">No categories yet.</div>
-        ) : (
-          <>
-            {/* Responsive grid:
-                - 1 col on xs
-                - 2 cols on sm
-                - 3 cols on md
-                - 5 cols on lg and above (so laptops and larger show 5 items per row)
-             */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-start">
-              {categories.map((c) => (
-                <div key={String(c.id)} className="flex flex-col items-center text-center">
-                  <div
-                    className="w-36 sm:w-40 md:w-44 lg:w-44 xl:w-48 h-36 sm:h-40 md:h-44 lg:h-44 xl:h-48 rounded-full overflow-hidden bg-white shadow-md flex items-center justify-center"
-                    style={{ boxShadow: "0 6px 18px rgba(0,0,0,0.08)" }}
-                  >
-                    {c.image_url ? (
-                      <img
-                        src={c.image_url}
-                        alt={c.category}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                        onError={(e) => {
-                          const img = e.currentTarget as HTMLImageElement;
-                          if (img.dataset.fallback) return;
-                          img.dataset.fallback = "true";
-                          img.src = unsplashForCategory(c.category, "600x400");
-                        }}
-                      />
-                    ) : (
-                      <img src={unsplashForCategory(c.category, "600x400")} alt={c.category} className="w-full h-full object-cover" loading="lazy" />
-                    )}
-                  </div>
 
-                  <div className="mt-4 px-2 w-full">
-                    <div className="text-green-800 font-semibold text-lg leading-tight">{c.category}</div>
-                    <div className="text-sm text-slate-500 mt-1">
-                      {(typeof c.productCount === "number" ? c.productCount : 0) + (c.productCount === 1 ? " Product" : " Products")}
-                    </div>
-                    {c.createdAt ? <div className="text-xs text-slate-400 mt-1">Created {prettyDate(c.createdAt)}</div> : null}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => void goToPage(1)}
+              disabled={page === 1 || loading}
+              className="px-2 py-1 border rounded disabled:opacity-50"
+            >
+              First
+            </button>
+            <button
+              onClick={() => void goToPage(page - 1)}
+              disabled={page === 1 || loading}
+              className="px-2 py-1 border rounded disabled:opacity-50"
+            >
+              Prev
+            </button>
 
-                    <div className="mt-3 flex items-center justify-center gap-3">
-                      <button onClick={() => openEdit(c)} aria-label={`Edit ${c.category}`} title="Edit" className="flex items-center gap-2 px-3 py-1 rounded-md border hover:bg-indigo-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-300 transition">
-                        <Edit2 className="w-4 h-4" />
-                        <span className="text-sm">Edit</span>
-                      </button>
+            {renderPageNumbers().map((p) => (
+              <button
+                key={p}
+                onClick={() => void goToPage(p)}
+                className={`px-3 py-1 border rounded ${p === page ? "bg-indigo-600 text-white" : ""}`}
+                disabled={loading}
+              >
+                {p}
+              </button>
+            ))}
 
-                      <button onClick={() => handleDelete(c.id)} aria-label={`Delete ${c.category}`} title="Delete" className="flex items-center gap-2 px-3 py-1 rounded-md border hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-300 transition">
-                        <Trash2 className="w-4 h-4" />
-                        <span className="text-sm">Delete</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Pagination controls */}
-            <div className="mt-6 flex items-center justify-between">
-              <div className="text-sm text-slate-600">
-                Showing page {page} of {totalPages} • {totalItems} items
-              </div>
-            </div>
-          </>
-        )}
+            <button
+              onClick={() => void goToPage(page + 1)}
+              disabled={page === totalPages || loading}
+              className="px-2 py-1 border rounded disabled:opacity-50"
+            >
+              Next
+            </button>
+            <button
+              onClick={() => void goToPage(totalPages)}
+              disabled={page === totalPages || loading}
+              className="px-2 py-1 border rounded disabled:opacity-50"
+            >
+              Last
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Drawer */}
@@ -1007,3 +1066,4 @@ export default function CategoriesShowcase(): JSX.Element {
     </div>
   );
 }
+
