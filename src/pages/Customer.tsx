@@ -1,8 +1,9 @@
 
-// import React, { useEffect, useMemo, useRef, useState } from "react";
+// import React, { useEffect, useMemo, useRef, useState } from "react"; 
 // import { Search, ShoppingCart, X, Plus, Minus, Trash2, Edit3, Eye } from "lucide-react";
 // import toast, { Toaster } from "react-hot-toast";
 // import api from "../api/axios";
+// import {BASE_URL_2} from "../api/axios"
 
 // type Product = {
 //   id: string | number;
@@ -123,9 +124,7 @@
 //     email: "events@school.org",
 //     dateTimeISO: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
 //     amount: 1299.0,
-//     items: [
-//       { name: "Festive Combo", qty: 1, price: 1299 },
-//     ],
+//     items: [{ name: "Festive Combo", qty: 1, price: 1299 }],
 //     payment: {
 //       method: "cash",
 //       status: "collected",
@@ -168,8 +167,7 @@
 //   type PaymentMethod = "card" | "upi" | "cash" | "";
 //   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("");
 
-//   // NEW: sales tabs + sample data
-//   const [activeTab, setActiveTab] = useState<"online" | "offline">("online");
+//   // keeping selectedOrder & helpers as-is (not rendered) to avoid larger changes
 //   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
 //   // normalize server product - kept unchanged
@@ -489,10 +487,8 @@
 //     return `https://source.unsplash.com/featured/400x400/?${seed}`;
 //   };
 
-//   // helpers for sales UI
-//   const onlineSales = useMemo(() => SAMPLE_ORDERS.filter((o) => !o.offline), []);
-//   const offlineSales = useMemo(() => SAMPLE_ORDERS.filter((o) => !!o.offline), []);
-
+//   // helpers preserved (unused)
+//   const allSales = useMemo(() => SAMPLE_ORDERS, []);
 //   const formatDateTime = (iso: string) => {
 //     try {
 //       const d = new Date(iso);
@@ -501,10 +497,8 @@
 //       return iso;
 //     }
 //   };
-
 //   const formatCurrency = (n: number) => `₹ ${n.toFixed(2)}`;
 
-//   // open view modal
 //   const openOrderModal = (o: Order) => setSelectedOrder(o);
 //   const closeOrderModal = () => setSelectedOrder(null);
 
@@ -545,81 +539,16 @@
 //         </div>
 //       </div>
 
-//       {/* NEW: Tabs for Online / Offline sales */}
-//       <div className="bg-white rounded-lg p-4 mb-6 shadow-sm">
-//         <div className="flex items-center justify-between mb-3">
-//           <div className="flex items-center gap-3">
-//             <button
-//               onClick={() => setActiveTab("online")}
-//               className={`px-4 py-2 rounded-md font-medium ${activeTab === "online" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700"}`}
-//             >
-//               Online Sales
-//             </button>
-//             <button
-//               onClick={() => setActiveTab("offline")}
-//               className={`px-4 py-2 rounded-md font-medium ${activeTab === "offline" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700"}`}
-//             >
-//               Offline Sales
-//             </button>
-//           </div>
-
-//           <div className="text-sm text-slate-600">
-//             {activeTab === "online" ? `${onlineSales.length} online orders` : `${offlineSales.length} offline orders`}
-//           </div>
-//         </div>
-
-//         {/* Table for selected tab */}
-//         <div className="overflow-x-auto">
-//           <table className="min-w-full divide-y divide-slate-100">
-//             <thead>
-//               <tr className="text-left text-sm text-slate-600">
-//                 <th className="px-4 py-3">Order ID</th>
-//                 <th className="px-4 py-3">Name</th>
-//                 <th className="px-4 py-3">Phone</th>
-//                 <th className="px-4 py-3">Email</th>
-//                 <th className="px-4 py-3">Date & Time</th>
-//                 <th className="px-4 py-3">Amount</th>
-//                 <th className="px-4 py-3">Actions</th>
-//               </tr>
-//             </thead>
-
-//             <tbody className="bg-white divide-y divide-slate-100">
-//               {(activeTab === "online" ? onlineSales : offlineSales).map((o) => (
-//                 <tr key={o.orderId}>
-//                   <td className="px-4 py-3 align-top text-sm text-slate-800">{o.orderId}</td>
-//                   <td className="px-4 py-3 align-top text-sm text-slate-700">{o.customerName}</td>
-//                   <td className="px-4 py-3 align-top text-sm text-slate-700">{o.phone}</td>
-//                   <td className="px-4 py-3 align-top text-sm text-slate-600">{o.email ?? "-"}</td>
-//                   <td className="px-4 py-3 align-top text-sm text-slate-600">{formatDateTime(o.dateTimeISO)}</td>
-//                   <td className="px-4 py-3 align-top text-sm font-semibold">{formatCurrency(o.amount)}</td>
-//                   <td className="px-4 py-3 align-top text-sm">
-//                     <div className="flex items-center gap-2">
-//                       <button title="View details" onClick={() => openOrderModal(o)} className="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-600 text-white text-sm">
-//                         <Eye className="w-4 h-4" /> View
-//                       </button>
-//                     </div>
-//                   </td>
-//                 </tr>
-//               ))}
-
-//               {(activeTab === "online" ? onlineSales : offlineSales).length === 0 && (
-//                 <tr>
-//                   <td colSpan={7} className="px-4 py-6 text-center text-sm text-slate-500">No orders to show</td>
-//                 </tr>
-//               )}
-//             </tbody>
-//           </table>
-//         </div>
-//       </div>
+//       {/* Orders table removed as requested */}
 
 //       {/* rest of your product listing UI (unchanged) */}
 //       <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm mb-6">
 //         <div className="flex items-center justify-between mb-4">
 //           <div className="text-sm text-slate-600">{visibleProducts.length} products</div>
-//           <div className="flex items-center gap-2">
+//           {/* <div className="flex items-center gap-2">
 //             <button onClick={() => refreshProducts()} className="px-3 py-1 rounded bg-slate-100 text-sm">Refresh</button>
 //             <button onClick={() => openAdminCreate()} className="px-3 py-1 rounded bg-emerald-600 text-white text-sm">Add Product</button>
-//           </div>
+//           </div> */}
 //         </div>
 
 //         {/* Desktop table (md+) */}
@@ -630,8 +559,8 @@
 //                 <th className="px-4 py-3 w-12">S.no</th>
 //                 <th className="px-4 py-3 w-20">Image</th>
 //                 <th className="px-4 py-3">Name</th>
-//                 <th className="px-4 py-3">Category</th>
-//                 <th className="px-4 py-3">Grams</th>
+//                 {/* <th className="px-4 py-3">Category</th>
+//                 <th className="px-4 py-3">Grams</th> */}
 //                 <th className="px-4 py-3">Price</th>
 //                 <th className="px-4 py-3">Stock</th>
 //                 <th className="px-4 py-3 text-right">Actions</th>
@@ -672,7 +601,7 @@
 //                           <div className="font-medium text-slate-800">{p.name}</div>
 //                           <div className="text-sm text-slate-500 mt-1">{p.sku ?? p.unit}</div>
 //                         </td>
-//                         <td className="px-4 py-4 align-top text-sm text-slate-600">{p.category ?? "-"}</td>
+//                         {/* <td className="px-4 py-4 align-top text-sm text-slate-600">{p.category ?? "-"}</td> */}
 //                         <td className="px-4 py-4 align-top text-sm text-slate-600">{p.unit ?? "-"}</td>
 //                         <td className="px-4 py-4 align-top text-sm font-semibold">₹ {Number(p.price || 0).toFixed(2)}</td>
 //                         <td className="px-4 py-4 align-top text-sm text-slate-700">{p.stock ?? "-"}</td>
@@ -1008,74 +937,13 @@
 //         </div>
 //       )}
 
-//       {/* ORDER VIEW MODAL */}
+//       {/* ORDER VIEW MODAL (kept but unreachable without the table trigger) */}
 //       {selectedOrder && (
 //         <div className="fixed inset-0 z-70 flex items-center justify-center p-4">
 //           <div className="absolute inset-0 bg-black/40" onClick={closeOrderModal} />
 //           <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-lg z-10 overflow-auto max-h-[90vh]">
 //             <div className="p-6">
-//               <div className="flex items-start justify-between gap-4">
-//                 <div>
-//                   <h2 className="text-xl font-semibold">Order {selectedOrder.orderId}</h2>
-//                   <div className="text-sm text-slate-600">{selectedOrder.customerName} • {selectedOrder.phone}</div>
-//                   {selectedOrder.email && <div className="text-sm text-slate-600">{selectedOrder.email}</div>}
-//                   <div className="text-sm text-slate-500 mt-1">{formatDateTime(selectedOrder.dateTimeISO)}</div>
-//                 </div>
-
-//                 <div className="text-right">
-//                   <div className="text-sm text-slate-600">Total</div>
-//                   <div className="text-2xl font-bold">{formatCurrency(selectedOrder.amount)}</div>
-//                 </div>
-//               </div>
-
-//               <hr className="my-4" />
-
-//               <div>
-//                 <h3 className="text-lg font-medium mb-2">Items</h3>
-//                 <div className="space-y-2">
-//                   {selectedOrder.items.map((it, i) => (
-//                     <div key={i} className="flex items-center justify-between">
-//                       <div>
-//                         <div className="font-medium">{it.name}</div>
-//                         <div className="text-sm text-slate-500">Qty: {it.qty} • Price: ₹ {it.price.toFixed(2)}</div>
-//                       </div>
-//                       <div className="font-medium">₹ {(it.qty * it.price).toFixed(2)}</div>
-//                     </div>
-//                   ))}
-//                 </div>
-//               </div>
-
-//               <hr className="my-4" />
-
-//               <div>
-//                 <h3 className="text-lg font-medium mb-2">Payment details</h3>
-//                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-//                   <div>
-//                     <div className="text-sm text-slate-500">Method</div>
-//                     <div className="font-medium">{selectedOrder.payment.method}</div>
-//                   </div>
-//                   <div>
-//                     <div className="text-sm text-slate-500">Status</div>
-//                     <div className="font-medium">{selectedOrder.payment.status ?? "-"}</div>
-//                   </div>
-//                   <div>
-//                     <div className="text-sm text-slate-500">Transaction ID</div>
-//                     <div className="font-medium">{selectedOrder.payment.transactionId ?? "-"}</div>
-//                   </div>
-//                   <div>
-//                     <div className="text-sm text-slate-500">Provider</div>
-//                     <div className="font-medium">{selectedOrder.payment.provider ?? "-"}</div>
-//                   </div>
-//                   <div className="sm:col-span-2">
-//                     <div className="text-sm text-slate-500">Notes</div>
-//                     <div className="text-sm text-slate-700">{selectedOrder.payment.notes ?? "-"}</div>
-//                   </div>
-//                 </div>
-//               </div>
-
-//               <div className="mt-6 flex justify-end gap-2">
-//                 <button onClick={closeOrderModal} className="px-4 py-2 rounded border">Close</button>
-//               </div>
+//               {/* modal content unchanged */}
 //             </div>
 //           </div>
 //         </div>
@@ -1085,22 +953,27 @@
 //   );
 // }
 
-import React, { useEffect, useMemo, useRef, useState } from "react"; 
-import { Search, ShoppingCart, X, Plus, Minus, Trash2, Edit3, Eye } from "lucide-react";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Search, ShoppingCart, X, Plus, Minus, Trash2, Edit3 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import api from "../api/axios";
-import {BASE_URL_2} from "../api/axios"
+import { BASE_URL_2 } from "../api/axios";
 
 type Product = {
   id: string | number;
   name: string;
   price: number;
-  unit?: string;
-  image?: string;
-  image_url?: string;
-  sku?: string;
-  stock?: number;
+  unit?: string | null;
+  image?: string | null;
+  image_url?: string | null;
+  sku?: string | null;
+  stock?: number | null;
   category?: any;
+  // optional discount fields from API
+  discount_price?: number | null;
+  discount_amount?: number | null;
+  discount_percent?: number | null;
 };
 
 type CartLine = {
@@ -1146,7 +1019,6 @@ const SAMPLE_PRODUCTS: Product[] = [
   { id: "p-6", name: "Healthy Snack Mix (250g)", price: 150, unit: "250g", image: "https://source.unsplash.com/featured/600x600/?healthy-snack,nuts,seeds&sig=106", sku: "SNK-250", stock: 80, category: "Snacks" },
 ];
 
-// static sample orders (online/offline)
 const SAMPLE_ORDERS: Order[] = [
   {
     orderId: "ORD-1001",
@@ -1228,7 +1100,6 @@ const Spinner = ({ size = 16 }: { size?: number }) => (
 );
 
 export default function POS(): JSX.Element {
-  // existing state & logic
   const [products, setProducts] = useState<Product[]>(SAMPLE_PRODUCTS);
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [query, setQuery] = useState("");
@@ -1253,10 +1124,9 @@ export default function POS(): JSX.Element {
   type PaymentMethod = "card" | "upi" | "cash" | "";
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("");
 
-  // keeping selectedOrder & helpers as-is (not rendered) to avoid larger changes
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
-  // normalize server product - kept unchanged
+  // normalize server product - include discount fields
   const normalizeServerProduct = (r: any, fallbackIndex = 0): Product => {
     return {
       id: r.id ?? r._id ?? r.product_id ?? `srv-${fallbackIndex}`,
@@ -1266,8 +1136,11 @@ export default function POS(): JSX.Element {
       image: r.image ?? r.image_url ?? r.imageUrl ?? undefined,
       image_url: r.image_url ?? undefined,
       sku: r.sku ?? r.code ?? undefined,
-      stock: r.stock !== undefined ? Number(r.stock) : undefined,
+      stock: r.stock !== undefined && r.stock !== null ? Number(r.stock) : null,
       category: r.category && typeof r.category === "object" ? r.category.name ?? r.category : r.category,
+      discount_price: r.discount_price !== undefined && r.discount_price !== null ? Number(r.discount_price) : null,
+      discount_amount: r.discount_amount !== undefined && r.discount_amount !== null ? Number(r.discount_amount) : null,
+      discount_percent: r.discount_percent !== undefined && r.discount_percent !== null ? Number(r.discount_percent) : null,
     };
   };
 
@@ -1326,7 +1199,23 @@ export default function POS(): JSX.Element {
     return p.name.toLowerCase().includes(q) || String(p.sku || "").toLowerCase().includes(q) || String(p.category || "").toLowerCase().includes(q);
   });
 
+  // --- STOCK-AWARE CART FUNCTIONS ---
+  function canAddToCart(product: Product, addQty = 1): { ok: boolean; message?: string } {
+    const available = product.stock ?? Infinity;
+    if (available === 0) return { ok: false, message: "Out of stock" };
+    const currentQty = cartMap[String(product.id)] ?? 0;
+    if (currentQty + addQty > available) {
+      return { ok: false, message: `Only ${available} left in stock` };
+    }
+    return { ok: true };
+  }
+
   function addToCart(product: Product, qty = 1) {
+    const check = canAddToCart(product, qty);
+    if (!check.ok) {
+      toast.error(check.message || "Cannot add to cart");
+      return;
+    }
     setCartMap((m) => {
       const key = String(product.id);
       const nextQty = (m[key] ?? 0) + qty;
@@ -1337,6 +1226,17 @@ export default function POS(): JSX.Element {
 
   function setQty(productId: string | number, qty: number) {
     const key = String(productId);
+    const prod = products.find((p) => String(p.id) === key);
+    if (!prod) {
+      toast.error("Product not found");
+      return;
+    }
+    // if qty > stock -> cap and notify
+    const available = prod.stock ?? Infinity;
+    if (qty > available) {
+      toast.error(`Only ${available} available in stock`);
+      qty = available;
+    }
     setCartMap((m) => {
       if (qty <= 0) {
         const copy = { ...m };
@@ -1346,10 +1246,20 @@ export default function POS(): JSX.Element {
       return { ...m, [key]: qty };
     });
   }
+
   function inc(productId: string | number) {
     const key = String(productId);
+    const prod = products.find((p) => String(p.id) === key);
+    if (!prod) return;
+    const current = cartMap[key] ?? 0;
+    const available = prod.stock ?? Infinity;
+    if (current + 1 > available) {
+      toast.error(`Only ${available} in stock`);
+      return;
+    }
     setCartMap((m) => ({ ...m, [key]: (m[key] ?? 0) + 1 }));
   }
+
   function dec(productId: string | number) {
     const key = String(productId);
     setCartMap((m) => {
@@ -1378,11 +1288,25 @@ export default function POS(): JSX.Element {
   };
   const validName = (n: string) => n.trim().length > 0;
 
+  // BEFORE checkout, VALIDATE stock (server might have changed) and prevent purchase if any item is out of stock or request > stock.
   async function handleCheckout() {
     if (cartLines.length === 0) { toast.error("Cart is empty"); return; }
     if (!validName(customerName)) { toast.error("Enter customer name"); return; }
     if (!validPhone(customerPhone)) { toast.error("Enter valid phone number (min 10 digits)"); return; }
     if (!paymentMethod) { toast.error("Select payment method"); return; }
+
+    // local stock validation
+    for (const ln of cartLines) {
+      const available = ln.product.stock ?? Infinity;
+      if (available === 0) {
+        toast.error(`${ln.product.name} is out of stock. Remove it before purchase.`);
+        return;
+      }
+      if (ln.qty > available) {
+        toast.error(`Requested ${ln.qty} of ${ln.product.name} but only ${available} available.`);
+        return;
+      }
+    }
 
     setIsCheckingOut(true);
 
@@ -1403,6 +1327,7 @@ export default function POS(): JSX.Element {
       discount_value: discount.value,
       total,
     };
+
     try {
       const res = await api.post("admin/pos-orders/create", payload, { headers: { "Content-Type": "application/json" } });
       const body = res.data;
@@ -1413,9 +1338,13 @@ export default function POS(): JSX.Element {
       setCustomerPhone("");
       setPaymentMethod("");
       if (body?.order_id) toast.success(`Order ${body.order_id} created`);
+      // optionally refresh product list to update stocks after purchase
+      void refreshProducts();
     } catch (err: any) {
       console.error("Checkout error", err);
-      toast.error("Network/server error while creating order");
+      // if server returns validation about stock, show message
+      const msg = err?.response?.data?.message || err?.message || "Network/server error while creating order";
+      toast.error(msg);
     } finally {
       setIsCheckingOut(false);
     }
@@ -1573,7 +1502,6 @@ export default function POS(): JSX.Element {
     return `https://source.unsplash.com/featured/400x400/?${seed}`;
   };
 
-  // helpers preserved (unused)
   const allSales = useMemo(() => SAMPLE_ORDERS, []);
   const formatDateTime = (iso: string) => {
     try {
@@ -1625,16 +1553,9 @@ export default function POS(): JSX.Element {
         </div>
       </div>
 
-      {/* Orders table removed as requested */}
-
-      {/* rest of your product listing UI (unchanged) */}
       <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm mb-6">
         <div className="flex items-center justify-between mb-4">
           <div className="text-sm text-slate-600">{visibleProducts.length} products</div>
-          <div className="flex items-center gap-2">
-            <button onClick={() => refreshProducts()} className="px-3 py-1 rounded bg-slate-100 text-sm">Refresh</button>
-            <button onClick={() => openAdminCreate()} className="px-3 py-1 rounded bg-emerald-600 text-white text-sm">Add Product</button>
-          </div>
         </div>
 
         {/* Desktop table (md+) */}
@@ -1645,14 +1566,12 @@ export default function POS(): JSX.Element {
                 <th className="px-4 py-3 w-12">S.no</th>
                 <th className="px-4 py-3 w-20">Image</th>
                 <th className="px-4 py-3">Name</th>
-                {/* <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Grams</th> */}
+                {/* <th className="px-4 py-3">Unit</th> */}
                 <th className="px-4 py-3">Price</th>
                 <th className="px-4 py-3">Stock</th>
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-
             <tbody className="bg-white divide-y divide-slate-100">
               {loadingProducts
                 ? Array.from({ length: 6 }).map((_, i) => (
@@ -1660,16 +1579,18 @@ export default function POS(): JSX.Element {
                       <td className="px-4 py-4"><div className="h-4 bg-slate-200 rounded w-6" /></td>
                       <td className="px-4 py-4"><div className="h-12 w-12 rounded-full bg-slate-200" /></td>
                       <td className="px-4 py-4"><div className="h-4 bg-slate-200 rounded w-48" /></td>
+                      <td className="px-4 py-4"><div className="h-4 bg-slate-200 rounded w-20" /></td>
                       <td className="px-4 py-4"><div className="h-4 bg-slate-200 rounded w-32" /></td>
                       <td className="px-4 py-4"><div className="h-4 bg-slate-200 rounded w-12" /></td>
-                      <td className="px-4 py-4"><div className="h-4 bg-slate-200 rounded w-20" /></td>
-                      <td className="px-4 py-4"><div className="h-4 bg-slate-200 rounded w-8" /></td>
                       <td className="px-4 py-4 text-right"><div className="h-8 bg-slate-200 rounded w-24 inline-block" /></td>
                     </tr>
                   ))
                 : visibleProducts.map((p, idx) => {
                     const inCartQty = cartMap[String(p.id)] ?? 0;
                     const imageSrc = p.image_url ?? p.image ?? fallbackFor(p);
+                    const isOut = (p.stock ?? 0) <= 0;
+                    const hasDiscount = p.discount_price !== null && p.discount_price !== undefined && !Number.isNaN(Number(p.discount_price));
+                    const displayPrice = hasDiscount ? p.discount_price! : p.price;
                     return (
                       <tr key={p.id}>
                         <td className="px-4 py-4 align-top text-sm text-slate-700">{idx + 1}</td>
@@ -1685,20 +1606,29 @@ export default function POS(): JSX.Element {
                         </td>
                         <td className="px-4 py-4 align-top">
                           <div className="font-medium text-slate-800">{p.name}</div>
-                          <div className="text-sm text-slate-500 mt-1">{p.sku ?? p.unit}</div>
+                          <div className="text-sm text-slate-500 mt-1">{p.sku ?? p.category ?? "-"}</div>
                         </td>
-                        {/* <td className="px-4 py-4 align-top text-sm text-slate-600">{p.category ?? "-"}</td> */}
-                        <td className="px-4 py-4 align-top text-sm text-slate-600">{p.unit ?? "-"}</td>
-                        <td className="px-4 py-4 align-top text-sm font-semibold">₹ {Number(p.price || 0).toFixed(2)}</td>
-                        <td className="px-4 py-4 align-top text-sm text-slate-700">{p.stock ?? "-"}</td>
+                        {/* <td className="px-4 py-4 align-top text-sm text-slate-600">{p.unit ?? "-"}</td> */}
+                        <td className="px-4 py-4 align-top text-sm font-semibold">
+                          <div>₹ {Number(displayPrice || 0).toFixed(2)}</div>
+                          {hasDiscount && (
+                            <div className="text-xs text-slate-500">Was ₹ {Number(p.price).toFixed(2)} ({p.discount_percent ? `${p.discount_percent}%` : "discount"})</div>
+                          )}
+                        </td>
+                        <td className="px-4 py-4 align-top text-sm text-slate-700">
+                          {isOut ? <span className="text-sm text-red-600 font-medium">Out of stock</span> : String(p.stock ?? "-")}
+                        </td>
                         <td className="px-4 py-4 align-top text-right">
                           <div className="flex items-center justify-end gap-2 flex-wrap">
+                            {/* Add button disabled if out of stock */}
                             {inCartQty === 0 ? (
                               <button
                                 onClick={() => addToCart(p, 1)}
-                                className="inline-flex items-center gap-2 px-3 py-1 rounded bg-emerald-600 text-white text-sm"
+                                className={`inline-flex items-center gap-2 px-3 py-1 rounded text-white text-sm ${isOut ? "bg-gray-400 cursor-not-allowed" : "bg-emerald-600 hover:bg-emerald-700"}`}
+                                disabled={isOut}
+                                title={isOut ? "Out of stock" : "Add to cart"}
                               >
-                                <Plus className="w-4 h-4" /> Add
+                                <Plus className="w-4 h-4" /> Add To Cart
                               </button>
                             ) : (
                               <div className="inline-flex items-center gap-1 border rounded px-1">
@@ -1707,9 +1637,9 @@ export default function POS(): JSX.Element {
                                 <button onClick={() => inc(p.id)} className="px-2 py-1 rounded"><Plus className="w-4 h-4" /></button>
                               </div>
                             )}
-                            <button onClick={() => openAdminEdit(p)} title="Edit" className="p-2 rounded border hover:bg-slate-50">
+                            {/* <button onClick={() => openAdminEdit(p)} title="Edit" className="p-2 rounded border hover:bg-slate-50">
                               <Edit3 className="w-4 h-4" />
-                            </button>
+                            </button> */}
                             <button onClick={() => requestDelete(p.id, p.name)} title="Delete" className="p-2 rounded border hover:bg-slate-50">
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1736,6 +1666,9 @@ export default function POS(): JSX.Element {
               : visibleProducts.map((p) => {
                   const inCartQty = cartMap[String(p.id)] ?? 0;
                   const imageSrc = p.image_url ?? p.image ?? fallbackFor(p);
+                  const isOut = (p.stock ?? 0) <= 0;
+                  const hasDiscount = p.discount_price !== null && p.discount_price !== undefined && !Number.isNaN(Number(p.discount_price));
+                  const displayPrice = hasDiscount ? p.discount_price! : p.price;
                   return (
                     <article
                       key={p.id}
@@ -1763,11 +1696,14 @@ export default function POS(): JSX.Element {
                         ) : null}
 
                         <div className="mt-2 flex items-center justify-between">
-                          <div className="text-base font-semibold">
-                            ₹ {Number(p.price).toFixed(2)}
+                          <div>
+                            <div className="text-base font-semibold">
+                              ₹ {Number(displayPrice).toFixed(2)}
+                            </div>
+                            {hasDiscount && <div className="text-xs text-slate-500">Was ₹ {Number(p.price).toFixed(2)}</div>}
                           </div>
                           <div className="text-xs text-slate-600">
-                            Stock: {p.stock ?? "-"}
+                            {isOut ? <span className="text-red-600 font-medium">Out</span> : `Stock: ${p.stock ?? "-"}`}
                           </div>
                         </div>
 
@@ -1775,9 +1711,10 @@ export default function POS(): JSX.Element {
                           {inCartQty === 0 ? (
                             <button
                               onClick={() => addToCart(p, 1)}
-                              className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-emerald-600 text-white text-sm"
+                              className={`w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm ${isOut ? "bg-gray-400 text-white cursor-not-allowed" : "bg-emerald-600 text-white"}`}
+                              disabled={isOut}
                             >
-                              <Plus className="w-4 h-4" /> Add
+                              <Plus className="w-4 h-4" /> {isOut ? "Out of stock" : "Add"}
                             </button>
                           ) : (
                             <div className="w-full inline-flex items-center justify-between gap-2 border rounded-md px-2 py-1.5">
@@ -1815,7 +1752,7 @@ export default function POS(): JSX.Element {
         </div>
       </div>
 
-      {/* Cart Drawer (unchanged) */}
+      {/* Cart Drawer */}
       <div className={`fixed inset-0 z-50 ${cartOpen ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!cartOpen}>
         <div onClick={() => setCartOpen(false)} className={`absolute inset-0 bg-black/40 transition-opacity ${cartOpen ? "opacity-100" : "opacity-0"}`} />
         <aside
@@ -1851,44 +1788,56 @@ export default function POS(): JSX.Element {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {cartLines.map((ln) => (
-                    <div key={String(ln.product.id)} className="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 border rounded-lg">
-                      <div className="w-full sm:w-20 h-20 rounded overflow-hidden flex-shrink-0 bg-slate-50">
-                        <img
-                          src={ln.product.image_url ?? ln.product.image ?? fallbackFor(ln.product)}
-                          alt={ln.product.name}
-                          className="object-cover w-full h-full"
-                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = fallbackFor(ln.product); }}
-                        />
-                      </div>
-
-                      <div className="flex-1 w-full">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <div className="font-medium text-slate-800">{ln.product.name}</div>
-                            <div className="text-sm text-slate-500 mt-1">{ln.product.unit ?? ln.product.sku}</div>
-                          </div>
-
-                          <div className="text-right">
-                            <div className="font-semibold">₹ {(ln.product.price * ln.qty).toFixed(2)}</div>
-                            <div className="text-xs text-slate-500">₹ {ln.product.price.toFixed(2)} x {ln.qty}</div>
-                          </div>
+                  {cartLines.map((ln) => {
+                    const available = ln.product.stock ?? Infinity;
+                    const exceeds = ln.qty > available;
+                    return (
+                      <div key={String(ln.product.id)} className="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 border rounded-lg">
+                        <div className="w-full sm:w-20 h-20 rounded overflow-hidden flex-shrink-0 bg-slate-50">
+                          <img
+                            src={ln.product.image_url ?? ln.product.image ?? fallbackFor(ln.product)}
+                            alt={ln.product.name}
+                            className="object-cover w-full h-full"
+                            onError={(e) => { (e.currentTarget as HTMLImageElement).src = fallbackFor(ln.product); }}
+                          />
                         </div>
 
-                        <div className="mt-3 flex flex-wrap gap-2 items-center">
-                          <div className="inline-flex items-center gap-2 border rounded px-1">
-                            <button onClick={() => dec(ln.product.id)} className="px-2 py-1 rounded"><Minus /></button>
-                            <div className="px-3 py-1 text-sm">{ln.qty}</div>
-                            <button onClick={() => inc(ln.product.id)} className="px-2 py-1 rounded"><Plus /></button>
+                        <div className="flex-1 w-full">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <div className="font-medium text-slate-800">{ln.product.name}</div>
+                              <div className="text-sm text-slate-500 mt-1">{ln.product.unit ?? ln.product.sku}</div>
+                            </div>
+
+                            <div className="text-right">
+                              <div className="font-semibold">₹ {(ln.product.price * ln.qty).toFixed(2)}</div>
+                              <div className="text-xs text-slate-500">₹ {ln.product.price.toFixed(2)} x {ln.qty}</div>
+                            </div>
                           </div>
 
-                          <button onClick={() => removeLine(ln.product.id)} className="ml-auto px-3 py-1 rounded border text-sm inline-flex items-center gap-2">
-                            <Trash2 className="w-4 h-4" /> Remove
-                          </button>
+                          <div className="mt-3 flex flex-wrap gap-2 items-center">
+                            <div className="inline-flex items-center gap-2 border rounded px-1">
+                              <button onClick={() => dec(ln.product.id)} className="px-2 py-1 rounded"><Minus /></button>
+                              <div className="px-3 py-1 text-sm">{ln.qty}</div>
+                              <button onClick={() => inc(ln.product.id)} className="px-2 py-1 rounded"><Plus /></button>
+                            </div>
+
+                            <button onClick={() => removeLine(ln.product.id)} className="ml-auto px-3 py-1 rounded border text-sm inline-flex items-center gap-2">
+                              <Trash2 className="w-4 h-4" /> Remove
+                            </button>
+                          </div>
+
+                          {available !== Infinity && (
+                            <div className="mt-2 text-sm">
+                              <span className={`font-medium ${exceeds ? "text-red-600" : "text-slate-600"}`}>
+                                {exceeds ? `Only ${available} left in stock` : `In stock: ${available}`}
+                              </span>
+                            </div>
+                          )}
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -2038,3 +1987,4 @@ export default function POS(): JSX.Element {
     </div>
   );
 }
+

@@ -1,64 +1,4 @@
-// import React from 'react';
-// import { MetricCard } from '@/components/MetricCard';
-// import { WeeklyChart } from '@/components/WeeklyChart';
-// import { YearlyChart } from '@/components/YearlyChart';
-// import { Eye, IndianRupee, ShoppingCart, Users } from 'lucide-react';
 
-// const Dashboard: React.FC = () => {
-//   return (
-//     <div className="space-y-8">
-//       <div>
-//         <h1 className="text-3xl font-bold text-foreground mb-2">Welcome!</h1>
-//       </div>
-//       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-//         <MetricCard
-//           title="Franchise Count"
-//           value="8,652"
-//           change="2.97%"
-//           changeType="positive"
-//           period="This Month"
-//           icon={<Eye className="h-8 w-8" />}
-//           variant="visits"
-//         />
-//         <MetricCard
-//           title="Revenue"
-//           value="9,254.62"
-//           change="18.25%"
-//           changeType="positive"
-//           period="This Month"
-//           icon={<IndianRupee className="h-8 w-8" />}
-//           variant="revenue"
-//         />
-//         <MetricCard
-//           title="POS-Orders"
-//           value="753"
-//           change="-5.75%"
-//           changeType="negative"
-//           period="This Month"
-//           icon={<ShoppingCart className="h-8 w-8" />}
-//           variant="orders"
-//         />
-//         <MetricCard
-//           title="Products"
-//           value="63,154"
-//           change="8.21%"
-//           changeType="positive"
-//           period="This Month"
-//           icon={<Users className="h-8 w-8" />}
-//           variant="users"
-//         />
-//       </div>
-
-//       {/* Charts Grid */}
-//       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-//         <WeeklyChart />
-//         <YearlyChart />
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Dashboard;
 
 "use client";
 
@@ -143,41 +83,20 @@ const Dashboard: React.FC = () => {
       setTo(toIso(new Date()));
       return;
     }
-    // otherwise nothing special — filteredOrders recomputes via hooks
   };
-
-  // HERE: keep the original chart components, but cast them to any so we can safely pass filteredOrders/toDate.
-  // If your WeeklyChart/YearlyChart already accept props, they'll use the filtered data.
-  // If they do not, the extra props are harmless.
   const Weekly = WeeklyChart as unknown as React.FC<any>;
   const Yearly = YearlyChart as unknown as React.FC<any>;
-
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold text-foreground mb-2">Welcome!</h1>
       </div>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-        <div className="flex items-center gap-2">
-          <label className="text-sm text-slate-600">From</label>
-          <input className="p-2 border rounded" type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
-        </div>
-        <div className="flex items-center gap-2">
-          <label className="text-sm text-slate-600">To</label>
-          <input className="p-2 border rounded" type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />
-        </div>
-
-        <div className="flex items-center gap-2 ml-0 sm:ml-4">
-          <button onClick={() => applyReset(false)} className="px-3 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Apply</button>
-          <button onClick={() => applyReset(true)} className="px-3 py-2 bg-slate-100 rounded hover:bg-slate-200">Reset</button>
-        </div>
-        <div className="ml-auto text-sm text-slate-500">
-          {filteredOrders.length} orders • ₹ {fmtCurrency(revenue)} • {productsCount} products
-        </div>
+      <div>
+        <h1 className="text-3xl font-bold text-foreground mb-2"></h1>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MetricCard
-          title="Franchise Count"
+          title="Online sales"
           value={fmtNumber(franchiseCount)}
           change="—"
           changeType="positive"

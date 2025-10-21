@@ -25,21 +25,19 @@ interface SidebarProps {
 const navigationItems = [
   { id: "dashboard", label: "Dashboard", path: "/dashboard", icon: Home },
   { id: "products", label: "Products", path: "/products", icon: Package },
-  { id: "customerSaleHistory", label: "Category", path: "/categorywisesale", icon: BarChart3 },
-  { id: "franchise", label: "Franchise", path: "/franchise", icon: Building2 },
+  { id: "customerSaleHistory", label: "Category", path: "/categorywisesale", icon: Package },
+  { id: "franchise", label: "Reports", path: "/franchise", icon: BarChart3 },
   { id: "customer", label: "Point of Sale", path: "/Customer", icon: Users },
-  { id: "StockVariation", label: "Expenses Summary", path: "/CommingSoon", icon: Repeat },
+  // { id: "StockVariation", label: "Expenses Summary", path: "/CommingSoon", icon: Repeat },
   { id: "routemap", label: "Pos Details", path: "/routemap", icon: Map },
-  { id: "Franchiserequests", label: "Franchise Request", path: "/CommingSoon", icon: Map },
+  // { id: "Franchiserequests", label: "Franchise Request", path: "/CommingSoon", icon: Map },
  { id: "Orders", label: "Orders", path: "/Orders", icon: Map },
 ];
-
 const settingsChildren = [
-  { id: "sku-list", label: "GST", path: "/sku/list" },
+  // { id: "sku-list", label: "GST", path: "/sku/list" },
   { id: "sku-movement", label: "Vendor Management", path: "/sku/movement" },
   { id: "sku-create", label: "Inventory Management", path: "/sku/sku" },
-];
-
+]; 
 export const DashboardSidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggle }) => {
   const location = useLocation();
   const pathname = location.pathname.toLowerCase();

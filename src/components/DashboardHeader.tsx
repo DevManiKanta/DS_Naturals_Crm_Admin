@@ -226,13 +226,12 @@ export const DashboardHeader: React.FC<HeaderProps> = ({
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="p-2 rounded-md hover:bg-gray-50">New order received</li>
                   <li className="p-2 rounded-md hover:bg-gray-50">Stock update</li>
-                  <li className="p-2 rounded-md hover:bg-gray-50">Employee request pending</li>
+                  <li className="p-2 rounded-md hover:bg-gray-50">New Order</li>
                 </ul>
               </div>
             </div>
           )}
         </div>
-
         {/* User dropdown */}
         <div className="relative">
           <div

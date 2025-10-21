@@ -1,5 +1,5 @@
 import logo from "./BLK_LOGO.jpeg";  
-import Bg_Image from "./ReatilImg.jpg";
+import Bg_Image from "./Banner.png";
 import Nutz from "./LOGO_C.png";
 
 
