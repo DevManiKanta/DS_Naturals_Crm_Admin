@@ -195,7 +195,8 @@ export const LoginForm: React.FC = () => {
               <img
                 src={IMAGES.Nutz}
                 alt="Retail Logo"
-                className="mx-auto w-25 h-20"
+                className="mx-auto"
+                style={{width:"50%",height:"100%"}}
               />
             </CardHeader>
 

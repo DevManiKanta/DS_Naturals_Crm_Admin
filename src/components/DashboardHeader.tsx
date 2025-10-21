@@ -127,7 +127,7 @@ export const DashboardHeader: React.FC<HeaderProps> = ({
       {/* Left: Logo + Search */}
       <div className="flex items-center gap-4 flex-1 max-w-3xl">
         <div className="w-25 h-10 flex items-center justify-center overflow-hidden">
-          <img src={IMAGES.Nutz} alt="Logo" className="w-full h-full object-contain" />
+          <img src={IMAGES.Nutz} alt="Logo" className="w-25 h-20 object-contain"  />
         </div>
         {/* <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />

@@ -1,6 +1,6 @@
 import logo from "./BLK_LOGO.jpeg";  
-import Bg_Image from "./Banner.png";
-import Nutz from "./LOGO_C.png";
+import Bg_Image from "./DS_banner.jpeg";
+import Nutz from "./DS_Logo.webp";
 
 
 
